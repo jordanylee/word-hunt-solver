@@ -153,7 +153,7 @@ int searchWord(TrieNode* root, const char* word) {
     if (temp != NULL && temp->leaf == true && temp->found == false) {               //If at end of word, is leaf, not dupe, return true
         temp->found = true;                                                         //Mark duplicate
         for (int i = 0; i < N; ++i) {
-            if (temp->children != NULL) {
+            if (temp->children[i] != NULL) {
                 return 2;
             }
         }
