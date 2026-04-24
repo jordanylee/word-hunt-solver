@@ -10,7 +10,7 @@ TrieNode trieNodes[612020];         //num nodes for dictionary required
 int nodeIndex = 0;
 
 TrieNode* initializeDictionary(void) {
-    TrieNode* root = makeNode();
+    TrieNode* node = makeNode();
 
     FILE* dictFile = NULL;
     dictFile = fopen("dict.txt", "r");
@@ -21,10 +21,10 @@ TrieNode* initializeDictionary(void) {
 
     char inputWord[16];
     while (fscanf(dictFile, "%s", inputWord) == 1) {
-        insertWord(root, inputWord);
+        insertWord(node, inputWord);
     }
 
-    return root;
+    return node;
 }
 
 TrieNode* makeNode(void) {
@@ -39,8 +39,8 @@ TrieNode* makeNode(void) {
     return node;
 }
 
-void insertWord(TrieNode* root, const char* word) {
-    TrieNode* temp = root;
+void insertWord(TrieNode* node, const char* word) {
+    TrieNode* temp = node;
 
     for (int i = 0; word[i] != '\0'; ++i) {
         int position = (int)(word[i] - 'a');
@@ -96,7 +96,7 @@ void printBoard(const Board board) {
     }
 }
 
-void findWords(Board board, Word word, int row, int col, TrieNode* root, int* counter, Word* foundWords) {
+void findWords(Board board, Word word, int row, int col, TrieNode* node, int* counter, Word* foundWords) {
     /* Check if tile is out of boundaries */
     if (row < 0 || row >= SIZEBOARD || col < 0 || col >= SIZEBOARD) {
         /* printf("out of bounds\n"); */
@@ -115,7 +115,7 @@ void findWords(Board board, Word word, int row, int col, TrieNode* root, int* co
     strncat(word.input, &board.tiles[row][col].letter, 1);
     word.length = strlen(word.input);
     int wordStatus = -1;
-    wordStatus = searchWord(root, word.input);
+    wordStatus = searchWord(node, word.input);
 
     if (word.length >= 3 && wordStatus >= 1) {
         strcpy(foundWords[*counter].input, word.input);
@@ -127,20 +127,20 @@ void findWords(Board board, Word word, int row, int col, TrieNode* root, int* co
         return;
     }
 
-    findWords(board, word, row - 1, col, root, counter, foundWords);          //Up
-    findWords(board, word, row + 1, col, root, counter, foundWords);          //Down
-    findWords(board, word, row, col - 1, root, counter, foundWords);          //Left
-    findWords(board, word, row, col + 1, root, counter, foundWords);          //Right
-    findWords(board, word, row - 1, col - 1, root, counter, foundWords);      //Up left
-    findWords(board, word, row - 1, col + 1, root, counter, foundWords);      //Up right
-    findWords(board, word, row + 1, col - 1, root, counter, foundWords);      //Down left
-    findWords(board, word, row + 1, col + 1, root, counter, foundWords);      //Down right
+    findWords(board, word, row - 1, col, node, counter, foundWords);          //Up
+    findWords(board, word, row + 1, col, node, counter, foundWords);          //Down
+    findWords(board, word, row, col - 1, node, counter, foundWords);          //Left
+    findWords(board, word, row, col + 1, node, counter, foundWords);          //Right
+    findWords(board, word, row - 1, col - 1, node, counter, foundWords);      //Up left
+    findWords(board, word, row - 1, col + 1, node, counter, foundWords);      //Up right
+    findWords(board, word, row + 1, col - 1, node, counter, foundWords);      //Down left
+    findWords(board, word, row + 1, col + 1, node, counter, foundWords);      //Down right
 
     return;
 }
 
-int searchWord(TrieNode* root, const char* word) {
-    TrieNode* temp = root;
+int searchWord(TrieNode* node, const char* word) {
+    TrieNode* temp = node;
 
     for (int i = 0; word[i] != '\0'; ++i) {
 
